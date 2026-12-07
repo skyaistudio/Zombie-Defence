@@ -1,0 +1,6 @@
+{
+  "name": "末日防线：铁血堡垒",
+  "description": "高品质精致卡通3D风格末日军事僵尸塔防手游，全面适配移动端横屏操控与多屏幕比例。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

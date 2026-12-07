@@ -1,0 +1,346 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-right: env(safe-area-inset-right, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-left: env(safe-area-inset-left, 0px);
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #0e1318;
+    font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+}
+
+.font-display {
+  font-family: 'Chakra Petch', 'Noto Sans SC', sans-serif;
+}
+
+.font-numeric {
+  font-family: 'JetBrains Mono', 'Chakra Petch', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* =====================================================================
+   COMMERCIAL MOBILE GAME TEXTURED UI SPRITE SYSTEM (9-Slice & Sockets)
+   All panels, HUD bars, buttons, sockets, and cards use real painted PNG
+   textures with transparent chamfered silhouettes and crisp drop shadows.
+   ===================================================================== */
+
+.game-panel {
+  background: transparent;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 12px;
+  border-radius: 0;
+  border-image-source: url('/src/assets/images/ui_panel_military.png');
+  border-image-slice: 118 128 118 128 fill;
+  border-image-repeat: stretch;
+  box-shadow: none;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.65));
+}
+
+.game-panel-warm {
+  background: transparent;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 14px;
+  border-radius: 0;
+  border-image-source: url('/src/assets/images/ui_panel_military.png');
+  border-image-slice: 118 128 118 128 fill;
+  border-image-repeat: stretch;
+  box-shadow: none;
+  filter: sepia(0.18) saturate(1.22) brightness(1.04) drop-shadow(0 10px 22px rgba(0, 0, 0, 0.78));
+}
+
+/* Roguelike Draft Textured Card Chassis Variants */
+.ui-card-standard {
+  background: transparent;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 11px;
+  border-radius: 0;
+  border-image-source: url('/src/assets/images/ui_panel_military.png');
+  border-image-slice: 118 128 118 128 fill;
+  border-image-repeat: stretch;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.7));
+}
+
+.ui-card-synergy {
+  background: transparent;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 11px;
+  border-radius: 0;
+  border-image-source: url('/src/assets/images/ui_panel_military.png');
+  border-image-slice: 118 128 118 128 fill;
+  border-image-repeat: stretch;
+  filter: sepia(0.38) saturate(1.8) brightness(1.12) drop-shadow(0 0 18px rgba(251, 191, 36, 0.55));
+}
+
+.ui-card-wall {
+  background: transparent;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 11px;
+  border-radius: 0;
+  border-image-source: url('/src/assets/images/ui_panel_military.png');
+  border-image-slice: 118 128 118 128 fill;
+  border-image-repeat: stretch;
+  filter: hue-rotate(48deg) saturate(1.35) brightness(1.04) drop-shadow(0 8px 16px rgba(16, 185, 129, 0.35));
+}
+
+/* Horizontal Bolted Gunmetal HUD Plates (HP Bar, Wave Bar, Boss Bar, Banners) */
+.hud-bar-bevel {
+  background: transparent;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 8px 15px;
+  border-radius: 0;
+  border-image-source: url('/src/assets/images/ui_hud_plate.png');
+  border-image-slice: 72 136 72 136 fill;
+  border-image-repeat: stretch;
+  box-shadow: none;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.65));
+}
+
+.hud-bar-compact {
+  background: transparent;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 5px 10px;
+  border-radius: 0;
+  border-image-source: url('/src/assets/images/ui_hud_plate.png');
+  border-image-slice: 72 136 72 136 fill;
+  border-image-repeat: stretch;
+  box-shadow: none;
+  filter: drop-shadow(0 3px 7px rgba(0, 0, 0, 0.58));
+}
+
+.hud-bar-boss {
+  background: transparent;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 8px 15px;
+  border-radius: 0;
+  border-image-source: url('/src/assets/images/ui_hud_plate.png');
+  border-image-slice: 72 136 72 136 fill;
+  border-image-repeat: stretch;
+  filter: sepia(0.35) hue-rotate(-38deg) saturate(1.9) drop-shadow(0 4px 14px rgba(239, 68, 68, 0.5));
+}
+
+/* Primary Gold-Amber Riveted Military CTA Button Texture */
+.game-btn-amber {
+  background: transparent;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 9px 14px;
+  border-radius: 0;
+  border-image-source: url('/src/assets/images/ui_btn_amber.png');
+  border-image-slice: 76 92 76 92 fill;
+  border-image-repeat: stretch;
+  color: #1f1102;
+  text-shadow: 0 1px 0 rgba(255, 236, 165, 0.55);
+  box-shadow: none;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.58));
+  transition: transform 110ms cubic-bezier(0.16, 1, 0.3, 1), filter 110ms ease;
+}
+.game-btn-amber:hover:not(:disabled) {
+  filter: brightness(1.08) drop-shadow(0 5px 14px rgba(245, 158, 11, 0.4));
+}
+.game-btn-amber:active:not(:disabled) {
+  transform: translateY(2px) scale(0.98);
+  filter: brightness(0.94) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.6));
+}
+
+/* Emerald Tactical Action Button Texture */
+.game-btn-emerald {
+  background: transparent;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 9px 14px;
+  border-radius: 0;
+  border-image-source: url('/src/assets/images/ui_btn_emerald.png');
+  border-image-slice: 72 90 72 90 fill;
+  border-image-repeat: stretch;
+  color: #f0fdf4;
+  text-shadow: 0 1.5px 0 rgba(4, 34, 17, 0.92), 0 0 6px rgba(0, 0, 0, 0.45);
+  box-shadow: none;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.55));
+  transition: transform 110ms cubic-bezier(0.16, 1, 0.3, 1), filter 110ms ease;
+}
+.game-btn-emerald:hover:not(:disabled) {
+  filter: brightness(1.08) drop-shadow(0 5px 14px rgba(34, 197, 94, 0.35));
+}
+.game-btn-emerald:active:not(:disabled) {
+  transform: translateY(2px) scale(0.98);
+  filter: brightness(0.94) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.55));
+}
+
+/* Steel Armored Utility Button Texture (9-slice for rectangular or square buttons) */
+.game-btn-steel {
+  background: transparent;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 8px;
+  border-radius: 0;
+  border-image-source: url('/src/assets/images/ui_btn_steel.png');
+  border-image-slice: 74 74 74 74 fill;
+  border-image-repeat: stretch;
+  color: #f8fafc;
+  text-shadow: 0 1.5px 0 rgba(0, 0, 0, 0.85);
+  box-shadow: none;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.6));
+  transition: transform 110ms cubic-bezier(0.16, 1, 0.3, 1), filter 110ms ease;
+}
+.game-btn-steel:hover:not(:disabled) {
+  filter: brightness(1.12) drop-shadow(0 5px 10px rgba(0, 0, 0, 0.65));
+}
+.game-btn-steel:active:not(:disabled) {
+  transform: translateY(2px) scale(0.97);
+  filter: brightness(0.92) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.6));
+}
+
+/* Disabled Riveted Steel Button State */
+.game-btn-disabled {
+  background: transparent;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 8px;
+  border-radius: 0;
+  border-image-source: url('/src/assets/images/ui_btn_steel.png');
+  border-image-slice: 74 74 74 74 fill;
+  border-image-repeat: stretch;
+  color: #94a3b8;
+  filter: grayscale(0.45) brightness(0.72) drop-shadow(0 2px 5px rgba(0, 0, 0, 0.45));
+  cursor: not-allowed;
+}
+
+/* Crimson Warning / Retreat Button Texture */
+.game-btn-crimson {
+  background: transparent;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 9px 14px;
+  border-radius: 0;
+  border-image-source: url('/src/assets/images/ui_btn_crimson.png');
+  border-image-slice: 76 92 76 92 fill;
+  border-image-repeat: stretch;
+  color: #fff5f5;
+  text-shadow: 0 1.5px 0 rgba(55, 6, 6, 0.92);
+  box-shadow: none;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.58));
+  transition: transform 110ms cubic-bezier(0.16, 1, 0.3, 1), filter 110ms ease;
+}
+.game-btn-crimson:hover:not(:disabled) {
+  filter: brightness(1.1) drop-shadow(0 5px 12px rgba(239, 68, 68, 0.35));
+}
+.game-btn-crimson:active:not(:disabled) {
+  transform: translateY(2px) scale(0.98);
+  filter: brightness(0.92);
+}
+
+/* Square Riveted Steel Icon Socket (Skills, Gems, Square Buttons, Avatars) */
+.ui-socket-steel {
+  background: url('/src/assets/images/ui_btn_steel.png') center / 100% 100% no-repeat;
+  border: none;
+  border-radius: 0;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.65));
+  transition: transform 110ms cubic-bezier(0.16, 1, 0.3, 1), filter 110ms ease;
+}
+.ui-socket-steel:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+/* Square Forged Molten Ultimate / Synergy Socket Texture */
+.ui-socket-ultimate {
+  background: url('/src/assets/images/ui_btn_ultimate.png') center / 100% 100% no-repeat;
+  border: none;
+  border-radius: 0;
+  filter: drop-shadow(0 0 12px rgba(249, 115, 22, 0.72));
+}
+
+.ui-ultimate-charging {
+  background: url('/src/assets/images/ui_btn_ultimate.png') center / 100% 100% no-repeat;
+  border: none;
+  border-radius: 0;
+  filter: grayscale(0.75) brightness(0.58) drop-shadow(0 4px 10px rgba(0, 0, 0, 0.7));
+}
+
+.ui-ultimate-ready {
+  background: url('/src/assets/images/ui_btn_ultimate.png') center / 100% 100% no-repeat;
+  border: none;
+  border-radius: 0;
+  filter: brightness(1.08) saturate(1.15) drop-shadow(0 0 18px rgba(251, 146, 60, 0.92));
+  animation: ultPulseGlow 1.5s ease-in-out infinite;
+}
+
+@keyframes ultPulseGlow {
+  0%, 100% {
+    transform: scale(1);
+    filter: brightness(1.06) saturate(1.12) drop-shadow(0 0 14px rgba(251, 146, 60, 0.8));
+  }
+  50% {
+    transform: scale(1.04);
+    filter: brightness(1.18) saturate(1.25) drop-shadow(0 0 24px rgba(253, 224, 71, 0.95));
+  }
+}
+
+/* Armored Metallic Bottom Navigation Dock */
+.ui-nav-dock {
+  background: linear-gradient(180deg, rgba(22, 27, 33, 0.98) 0%, rgba(11, 15, 20, 0.99) 100%);
+  border-top: 2px solid #59636e;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.1), 0 -6px 20px rgba(0, 0, 0, 0.75);
+}
+
+.game-text-outline {
+  text-shadow:
+    0 2px 0 rgba(0, 0, 0, 0.9),
+    0 0 8px rgba(0, 0, 0, 0.65);
+}
+
+@keyframes floatEmber {
+  0% {
+    transform: translateY(0) translateX(0) scale(1);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.85;
+  }
+  80% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateY(-90px) translateX(28px) scale(0.4);
+    opacity: 0;
+  }
+}
+
+.ember-particle {
+  animation: floatEmber var(--dur, 4s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+/* Custom sleek thin scrollbar only inside modal vertical lists */
+.game-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+.game-scroll::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.4);
+  border-radius: 4px;
+}
+.game-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.45);
+  border-radius: 4px;
+}
